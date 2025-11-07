@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fish It! X8 Event</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #a2d9ff, #6eb7f0);
+      color: #003366;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 0;
+      color: #004d99;
+      text-shadow: 2px 2px #b3e0ff;
+    }
+
+    h2 {
+      background: #0066cc;
+      color: white;
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    .fish {
+      font-size: 60px;
+    }
+
+    .list {
+      background: white;
+      border-radius: 20px;
+      max-width: 400px;
+      margin: 25px auto;
+      padding: 20px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    ol {
+      text-align: left;
+      padding-left: 40px;
+      font-size: 18px;
+      line-height: 1.8em;
+    }
+
+    .price {
+      background: #004d99;
+      color: white;
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .note {
+      font-size: 14px;
+      color: #003366;
+      margin-top: 15px;
+      line-height: 1.6em;
+    }
+
+    input {
+      padding: 10px;
+      border: 2px solid #0066cc;
+      border-radius: 10px;
+      font-size: 16px;
+      width: 60%;
+      margin-top: 10px;
+    }
+
+    button {
+      background: #0066cc;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      margin-left: 5px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #004d99;
+    }
+
+    .credit {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #00284d;
+      opacity: 0.8;
+    }
+
+    .reset {
+      background: #ff5c5c;
+      margin-top: 15px;
+    }
+
+    .reset:hover {
+      background: #cc4444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fish">🐟</div>
+  <h1>FISH IT! ROBLOX</h1>
+  <h2>X8 EVENT 🎣</h2>
+
+  <div>
+    <input type="text" id="namaInput" placeholder="Ketik nama pemain...">
+    <button onclick="tambahNama()">Tambah</button>
+    <button class="reset" onclick="resetDaftar()">Reset</button>
+  </div>
+
+  <div class="list">
+    <ol id="daftarNama"></ol>
+  </div>
+
+  <div class="price">💸 Rp 13K / ORANG</div>
+
+  <div class="note">
+    🫧 DM kalau mau ikut ya!<br>
+    🧍 Minimal Level 200<br>
+    ❌ No smoking, no drinking, just memansying!<br>
+    📩 Join via private link only!
+  </div>
+
+  <div class="credit">
+    🌊 Dibuat oleh <strong>Winaya</strong> & <strong>Cici</strong> 💙
+  </div>
+
+  <script>
+    let daftar = document.getElementById('daftarNama');
+    let total = 0;
+
+    function tambahNama() {
+      let input = document.getElementById('namaInput');
+      let nama = input.value.trim();
+
+      if (nama === "") {
+        alert("Isi nama dulu ya 🎣");
+        return;
+      }
+
+      if (total >= 20) {
+        alert("Daftar sudah penuh (20 orang) 🐟");
+        return;
+      }
+
+      let li = document.createElement('li');
+      li.textContent = nama;
+      daftar.appendChild(li);
+
+      input.value = "";
+      total++;
+    }
+
+    function resetDaftar() {
+      if (confirm("Yakin mau hapus semua daftar?")) {
+        daftar.innerHTML = "";
+        total = 0;
+      }
+    }
+  </script>
+
+</body>
+</html>
